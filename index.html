@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولّد الشخصيات — النسخة النهائية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><h1>🎭 مولِّد الشخصيات — النسخة النهائية</h1></header>
+<main class="layout">
+  <aside class="panel left">
+    <h2>الإعدادات</h2>
+    <label>جنس الشخصية:
+      <select id="genderSelect"><option value="female">أنثى (افتراضي)</option><option value="male">ذكر</option></select>
+    </label>
+    <label>لون الشعر: <input id="hairColor" type="color" value="#ff4db6"></label>
+    <label>لون العين: <input id="eyeColor" type="color" value="#2a9d8f"></label>
+    <label>لون الملابس: <input id="clothColor" type="color" value="#446"></label>
+    <label>الحجم: <input id="scaleRange" type="range" min="0.7" max="1.4" step="0.01" value="1"></label>
+    <label>حركة: <select id="idleSelect"><option value="idle">Idle</option><option value="wave">Wave</option><option value="spin">Spin</option></select></label>
+    <label>رفع صورة (وجه): <input id="faceUpload" type="file" accept="image/*"></label>
+    <label>رفع صوت (MP3/WAV): <input id="voiceUpload" type="file" accept="audio/*"></label>
+    <hr>
+    <div class="actions">
+      <button id="watchAd">🎥 شاهد إعلان</button>
+      <button id="generate" disabled>✨ أنشئ شخصية</button>
+      <button id="save" disabled>💾 حفظ</button>
+      <button id="download" disabled>⬇️ تحميل صورة</button>
+    </div>
+    <div id="hint" class="hint">اضغط "شاهد إعلان" لفتح التوليد (محاكاة).</div>
+  </aside>
+
+  <section class="panel center">
+    <div id="viewerWrap">
+      <div id="threeContainer"></div>
+      <div class="overlayUI"><div id="rarityBadge">—</div><h2 id="charName">—</h2></div>
+    </div>
+
+    <div class="info">
+      <div class="meta"><span id="powerLabel">—</span> • <span id="rarityLabel">—</span></div>
+      <div id="statsGrid" class="stats-grid"></div>
+      <h3>القصة</h3><p id="storyPara">—</p>
+      <div class="card-actions"><button id="share" disabled>🔗 مشاركة</button></div>
+    </div>
+  </section>
+
+  <aside class="panel right">
+    <h3>المعرض</h3>
+    <div id="galleryList"></div>
+  </aside>
+</main>
+
+<footer class="footer">© مولِّد الشخصيات — جاهز للرفع على GitHub Pages</footer>
+
+<!-- three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.180.0/examples/js/controls/OrbitControls.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
